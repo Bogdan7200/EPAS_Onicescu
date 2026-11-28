@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>UE și România · EPAS Onicescu</title>
+  <meta name="description" content="Site interactiv despre Uniunea Europeană și ce face ea pentru România și pentru învățământul românesc. Realizat de echipa EPAS Onicescu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Bara de progres la scroll -->
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- ===== ANTET + NAVIGARE ===== -->
+  <header class="site-header" id="top">
+    <a href="#acasa" class="corner-logo corner-tl" aria-label="EPAS Onicescu – acasă">
+      <img src="img/logo-epas.jpg" alt="Logo EPAS Onicescu">
+    </a>
+
+    <nav class="main-nav" id="mainNav" aria-label="Navigare principală">
+      <a href="#istorie">Istorie</a>
+      <a href="#membri">Statele membre</a>
+      <a href="#institutii">Instituții</a>
+      <a href="#vot">Cum se votează</a>
+      <a href="#simboluri">Simboluri</a>
+      <a href="#romania">UE &amp; România</a>
+      <a href="#educatie">Educație</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Schimbă tema (luminos / întunecat)" title="Schimbă tema">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Deschide meniul" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+      <a href="#multumim" class="corner-logo corner-tr" aria-label="EPAS Onicescu – echipa">
+        <img src="img/logo-epas-rotund.jpg" alt="Logo rotund EPAS Onicescu">
+      </a>
+    </div>
+  </header>
+
+  <!-- Logouri fixe în colțurile de jos -->
+  <a href="#multumim" class="corner-logo corner-bl" aria-label="Despre echipa EPAS Onicescu">
+    <img src="img/logo-epas-rotund.jpg" alt="EPAS Onicescu">
+  </a>
+  <a href="#multumim" class="corner-logo corner-br" aria-label="Despre echipa EPAS Onicescu">
+    <img src="img/logo-epas-rotund.jpg" alt="EPAS Onicescu">
+  </a>
+
+  <!-- Navigare tip prezentare -->
+  <div class="slide-nav" aria-label="Navigare între secțiuni">
+    <button id="prevSection" aria-label="Secțiunea anterioară" title="Secțiunea anterioară (←)">‹</button>
+    <span id="sectionLabel">Acasă</span>
+    <button id="nextSection" aria-label="Secțiunea următoare" title="Secțiunea următoare (→)">›</button>
+  </div>
+
+  <main>
+
+    <!-- ===== 1. HERO ===== -->
+    <section class="hero" id="acasa" data-label="Acasă">
+      <div class="hero-bg" style="background-image:url('img/hero-parlament.jpg')"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <p class="eyebrow">Prezentare interactivă · Echipa EPAS Onicescu</p>
+          <h1>Uniunea Europeană <span class="brush">și România</span></h1>
+          <p class="lead">Cum a început totul, cum funcționează instituțiile europene și ce înseamnă UE pentru țara noastră și pentru școlile din România.</p>
+          <div class="btn-row">
+            <a href="#istorie" class="btn btn-gold">Începe turul</a>
+            <a href="#quiz" class="btn btn-ghost">Testează-te: quiz</a>
+          </div>
+        </div>
+        <div class="hero-stars">
+          <canvas id="starsCanvas" width="420" height="420" aria-label="Cercul celor 12 stele europene, animat"></canvas>
+          <p class="hint">Atinge cercul de stele ✦</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <ul class="stats" aria-label="Cifre cheie">
+          <li><b data-count="27">27</b><span>state membre</span></li>
+          <li><b data-count="720">720</b><span>europarlamentari</span></li>
+          <li><b data-count="33">33</b><span>locuri pentru România</span></li>
+          <li><b data-count="24">24</b><span>limbi oficiale</span></li>
+          <li><b data-count="450" data-suffix=" mil.">450 mil.</b><span>locuitori (aprox.)</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== 2. ISTORIE (cronologie interactivă) ===== -->
+    <section class="section" id="istorie" data-label="Istorie">
+      <div class="wrap">
+        <h2 class="title"><span class="brush">Cum a început totul</span></h2>
+        <p class="sub">Apasă pe un an sau folosește săgețile. Butonul ▶ pornește derularea automată.</p>
+
+        <div class="timeline">
+          <div class="tl-years" id="tlYears" role="tablist" aria-label="Ani importanți"></div>
+          <div class="tl-controls">
+            <button class="round-btn" id="tlPrev" aria-label="Anul anterior">‹</button>
+            <button class="round-btn" id="tlPlay" aria-label="Pornește derularea automată">▶</button>
+            <button class="round-btn" id="tlNext" aria-label="Anul următor">›</button>
+          </div>
+          <article class="tl-card" id="tlCard" aria-live="polite"></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 3. STATELE MEMBRE ===== -->
+    <section class="section alt" id="membri" data-label="Statele membre">
+      <div class="wrap">
+        <h2 class="title"><span class="brush">Cele 27 de state membre</span></h2>
+        <p class="sub">Filtrează după valul de aderare, după euro sau Schengen, apoi apasă pe un steag pentru detalii.</p>
+
+        <div class="filters" id="countryFilters" role="group" aria-label="Filtre state membre">
+          <button class="chip active" data-filter="all">Toate</button>
+          <button class="chip" data-filter="1957">Fondatori</button>
+          <button class="chip" data-filter="1973">1973</button>
+          <button class="chip" data-filter="1981-1986">1981–1986</button>
+          <button class="chip" data-filter="1995">1995</button>
+          <button class="chip" data-filter="2004">2004</button>
+          <button class="chip" data-filter="2007-2013">2007–2013</button>
+          <button class="chip" data-filter="euro">Folosesc euro</button>
+          <button class="chip" data-filter="schengen">Schengen</button>
+        </div>
+        <p class="count-line"><b id="countryCount">27</b> state afișate</p>
+
+        <div class="country-layout">
+          <div class="flags-grid" id="flagsGrid"></div>
+          <aside class="country-panel" id="countryPanel" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. INSTITUȚII ===== -->
+    <section class="section" id="institutii" data-label="Instituții">
+      <div class="wrap">
+        <h2 class="title"><span class="brush">Cum funcționează UE</span></h2>
+        <p class="sub">Șapte instituții conduc Uniunea. Alege una ca să afli ce face.</p>
+
+        <div class="inst-tabs" id="instTabs" role="tablist" aria-label="Instituțiile UE"></div>
+        <article class="inst-panel" id="instPanel" role="tabpanel" aria-live="polite"></article>
+
+        <!-- Cum se face o lege -->
+        <div class="law">
+          <h3>Cum se face o lege europeană</h3>
+          <div class="law-flow" id="lawFlow">
+            <div class="law-node" data-step="0">
+              <span class="law-ico">📝</span>
+              <b>Comisia Europeană</b>
+              <small>reprezintă interesele UE</small>
+            </div>
+            <div class="law-arrow" aria-hidden="true">→</div>
+            <div class="law-split">
+              <div class="law-node" data-step="1">
+                <span class="law-ico">🗳️</span>
+                <b>Parlamentul European</b>
+                <small>reprezintă cetățenii</small>
+              </div>
+              <div class="law-node" data-step="1">
+                <span class="law-ico">🤝</span>
+                <b>Consiliul UE</b>
+                <small>reprezintă statele membre</small>
+              </div>
+            </div>
+            <div class="law-arrow" aria-hidden="true">→</div>
+            <div class="law-node" data-step="2">
+              <span class="law-ico">⚖️</span>
+              <b>Lege nouă</b>
+              <small>doar dacă ambele sunt de acord</small>
+            </div>
+          </div>
+          <p class="law-text" id="lawText">Apasă „Pasul următor” pentru a vedea drumul unei legi.</p>
+          <div class="btn-row center">
+            <button class="btn btn-blue" id="lawNext">Pasul următor</button>
+            <button class="btn btn-ghost-dark" id="lawReset">De la capăt</button>
+          </div>
+        </div>
+
+        <!-- Președinții -->
+        <div class="leaders">
+          <h3>Cine conduce instituțiile</h3>
+          <div class="leaders-grid">
+            <figure class="leader">
+              <img src="img/metsola.jpg" alt="Roberta Metsola" loading="lazy">
+              <figcaption><b>Roberta Metsola</b><span>Președinta Parlamentului European</span></figcaption>
+            </figure>
+            <figure class="leader">
+              <img src="img/von-der-leyen.jpg" alt="Ursula von der Leyen" loading="lazy">
+              <figcaption><b>Ursula von der Leyen</b><span>Președinta Comisiei Europene</span></figcaption>
+            </figure>
+            <figure class="leader">
+              <img src="img/costa.jpg" alt="António Costa" loading="lazy">
+              <figcaption><b>António Costa</b><span>Președintele Consiliului European</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. PARLAMENT + VOT ===== -->
+    <section class="section alt" id="vot" data-label="Cum se votează">
+      <div class="wrap">
+        <h2 class="title"><span class="brush">Parlamentul și votul în Consiliu</span></h2>
+
+        <div class="two-col">
+          <div class="panel">
+            <h3>Locurile din Parlamentul European, 2024–2029</h3>
+            <p class="small">720 de locuri. Țările mai mari au mai mulți europarlamentari. România are <b>33</b>.</p>
+            <div class="seg" role="group" aria-label="Ordonare">
+              <button class="seg-btn active" data-sort="seats">După locuri</button>
+              <button class="seg-btn" data-sort="name">Alfabetic</button>
+            </div>
+            <div class="bars" id="seatBars"></div>
+          </div>
+
+          <div class="panel">
+            <h3>Grupurile politice</h3>
+            <p class="small">Treci cu mouse-ul sau atinge un grup pentru a vedea câte locuri are.</p>
+            <canvas id="hemicycle" width="560" height="320" aria-label="Hemiciclul Parlamentului European pe grupuri politice"></canvas>
+            <ul class="legend" id="groupLegend"></ul>
+          </div>
+        </div>
+
+        <!-- Simulator majoritate calificată -->
+        <div class="panel qmv">
+          <h3>Simulator: votul cu „majoritate dublă” în Consiliul UE</h3>
+          <p class="small">Aproximativ 80% dintre legi se adoptă așa. O lege trece dacă votează pentru ea <b>cel puțin 55% dintre state (15 din 27)</b> care reprezintă <b>cel puțin 65% din populația UE</b>. Apasă pe țări ca să votezi.</p>
+
+          <div class="btn-row">
+            <button class="btn btn-small btn-blue" id="qmvAll">Toți votează DA</button>
+            <button class="btn btn-small btn-ghost-dark" id="qmvNone">Resetează</button>
+            <button class="btn btn-small btn-ghost-dark" id="qmvBig">Doar cele 6 mari</button>
+            <button class="btn btn-small btn-ghost-dark" id="qmvSmall">Doar cele 21 mici</button>
+          </div>
+
+          <div class="qmv-grid" id="qmvGrid"></div>
+
+          <div class="meters">
+            <div class="meter">
+              <div class="meter-head"><span>State</span><b id="qmvStates">0 / 27</b></div>
+              <div class="meter-track"><span id="qmvStatesBar"></span><i style="left:55%"></i></div>
+            </div>
+            <div class="meter">
+              <div class="meter-head"><span>Populație</span><b id="qmvPop">0%</b></div>
+              <div class="meter-track"><span id="qmvPopBar"></span><i style="left:65%"></i></div>
+            </div>
+          </div>
+          <p class="verdict" id="qmvVerdict">Nicio țară nu a votat încă.</p>
+          <p class="note">Populațiile sunt aproximative (Eurostat, 2024), în milioane de locuitori.</p>
+        </div>
+
+        <!-- Comparație consilii -->
+        <div class="panel compare">
+          <h3>Nu le confunda: Consiliul European vs. Consiliul UE</h3>
+          <div class="compare-grid">
+            <div class="cmp-col">
+              <img src="img/consiliul-european.jpg" alt="Clădirea Europa, sediul Consiliului European" loading="lazy">
+              <h4>Consiliul European</h4>
+              <ul>
+                <li>Reunește <b>președinții sau prim-miniștrii</b> țărilor UE</li>
+                <li>Se întâlnesc de cel puțin 4 ori pe an („summituri europene”)</li>
+                <li>Stabilește <b>direcțiile și prioritățile</b> politice ale UE</li>
+                <li><b>Nu adoptă legi</b></li>
+                <li>Președinte ales o dată la 2 ani și jumătate</li>
+              </ul>
+            </div>
+            <div class="cmp-col">
+              <img src="img/consiliul-ue.jpg" alt="Interiorul clădirii Consiliului UE" loading="lazy">
+              <h4>Consiliul Uniunii Europene</h4>
+              <ul>
+                <li>Reunește <b>miniștrii</b> țărilor UE, după temă</li>
+                <li>Se mai numește „Consiliul de miniștri”</li>
+                <li><b>Adoptă legi</b> împreună cu Parlamentul</li>
+                <li>Adoptă bugetul UE și politica externă comună</li>
+                <li>Președinția se rotește la fiecare 6 luni</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Președinția rotativă -->
+        <div class="panel">
+          <h3>Președinția prin rotație a Consiliului UE</h3>
+          <p class="small">Fiecare țară conduce lucrările Consiliului timp de 6 luni.</p>
+          <div class="presidency" id="presidency"></div>
+        </div>
+
+        <!-- Unanimitate -->
+        <details class="did-you-know">
+          <summary>Știați că…? Când trebuie să fie toate țările de acord</summary>
+          <p>Consiliul votează în <b>unanimitate</b> pentru:</p>
+          <ul>
+            <li>cele mai multe chestiuni de politică externă și de securitate;</li>
+            <li>cetățenie (noi drepturi pentru cetățenii UE);</li>
+            <li>statutul de membru al UE;</li>
+            <li>armonizarea legilor privind impozitarea indirectă;</li>
+            <li>finanțele UE;</li>
+            <li>unele aspecte de justiție și afaceri interne (dreptul familiei, cooperarea polițienească);</li>
+            <li>armonizarea legilor privind securitatea și protecția socială.</li>
+          </ul>
+          <p>La votul în unanimitate, <b>abținerea nu blochează</b> adoptarea unei decizii.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===== 6. SIMBOLURI ===== -->
+    <section class="section" id="simboluri" data-label="Simboluri">
+      <div class="wrap">
+        <h2 class="title"><span class="brush">Simbolurile UE</span></h2>
+
+        <div class="symbols">
+          <div class="sym-card">
+            <div class="flag-demo" id="flagDemo" aria-label="Steagul UE interactiv"></div>
+            <h3>Steagul</h3>
+            <p>12 stele aurii pe fundal albastru, adoptat în 1984. Stelele simbolizează popoarele Europei, iar cercul unitatea lor. Numărul stelelor nu se schimbă niciodată: 12 înseamnă perfecțiune și întreg.</p>
+            <button class="btn btn-small btn-blue" id="flagBtn">Aprinde stelele</button>
+          </div>
+
+          <div class="sym-card">
+            <div class="anthem-visual" id="anthemVisual" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <h3>Imnul</h3>
+            <p>Un fragment din Simfonia a IX-a de Ludwig van Beethoven (1823), pe versurile „Odă bucuriei” de Friedrich von Schiller (1785). Adoptat de liderii europeni în 1985. Se cântă fără cuvinte, în limbajul universal al muzicii.</p>
+            <button class="btn btn-small btn-blue" id="anthemBtn">▶ Ascultă melodia</button>
+          </div>
+
+          <div class="sym-card">
+            <div class="motto" id="motto" aria-live="polite">
+              <b id="mottoText">Unitate în diversitate</b>
+              <small id="mottoLang">română</small>
+            </div>
+            <h3>Motto-ul</h3>
+            <p>„Unitate în diversitate” exprimă ideea de bază a valorilor europene. Valoarea fundamentală este democrația: doar statele democratice pot face parte din UE.</p>
+            <button class="btn btn-small btn-blue" id="mottoBtn">Altă limbă →</button>
+          </div>
+
+             <div class="sym-card">
+            <div class="euro-coin" id="euroCoin" aria-live="polite">
+              <div class="coin-stage">
+                <div class="coin-3d">
+                  <div class="coin-face coin-front" aria-hidden="true"><span>€</span></div>
+                  <div class="coin-face coin-back" id="coinBack" aria-hidden="true">
+                    <span class="coin-code">EU</span>
+                    <small>2002</small>
+                  </div>
+                </div>
+                <div class="coin-shadow" aria-hidden="true"></div>
+              </div>
+              <p class="coin-result" id="coinResult">Apasă pentru a vedea o față națională</p>
+            </div>
+            <h3>Moneda euro</h3>
+            <p>Bancnotele și monedele euro au apărut în 2002, în 12 țări. Astăzi <b>21 de țări</b> folosesc euro (cea mai recentă, Bulgaria, din 2026). România încă folosește leul.</p>
+            <button class="btn btn-small btn-blue" id="coinBtn">Aruncă moneda</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. CURIOZITĂȚI ===== -->
+    <section class="section alt" id="curiozitati" data-label="Curiozități">
+      <div class="wrap">
+        <h2 class="title"><span class="brush">Curiozități UE</span></h2>
+        <p class="sub">Întoarce cardurile.</p>
+        <div class="flip-grid">
+          <button class="flip"><span class="front">Este UE un stat?</span><span class="back">Nu. Este un parteneriat unic între țări europene, numite „state membre”.</span></button>
+          <button class="flip"><span class="front">Câți oameni trăiesc în UE?</span><span class="back">Aproximativ 450 de milioane, adică în jur de 6% din populația lumii.</span></button>
+          <button class="flip"><span class="front">Câte limbi oficiale are UE?</span><span class="back">24 de limbi oficiale, printre ele și limba română.</span></button>
+          <button class="flip"><span class="front">De la ce vârstă se votează?</span><span class="back">De la 18 ani în majoritatea țărilor. În Austria și Malta de la 16 ani, în Grecia de la 17.</span></button>
+          <button class="flip"><span class="front">Unde se reunește Parlamentul?</span><span class="back">La Strasbourg de 12 ori pe an și la Bruxelles de până la 6 ori pe an.</span></button>
+          <button class="flip"><span class="front">Unde se reunește Consiliul UE?</span><span class="back">La Bruxelles, iar în aprilie, iunie și octombrie la Luxemburg.</span></button>
+          <button class="flip"><span class="front">Prima țară care a ieșit din UE?</span><span class="back">Regatul Unit: a votat în iunie 2016 și a ieșit oficial pe 31 ianuarie 2020.</span></button>
+          <button class="flip"><span class="front">Câte țări are Schengen?</span><span class="back">29: 25 de state UE plus Islanda, Liechtenstein, Norvegia și Elveția. Cipru și Irlanda nu fac parte.</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 8. UE ȘI ROMÂNIA ===== -->
+    <section class="section ro" id="romania" data-label="UE & România">
+      <div class="wrap">
+        <h2 class="title"><span class="brush">Ce înseamnă UE pentru România</span></h2>
+        <p class="sub">Apasă pe fiecare moment din drumul României în Uniune.</p>
+
+        <div class="ro-path" id="roPath">
+          <button class="ro-step active" data-i="0"><b>2007</b><span>Aderarea</span></button>
+          <button class="ro-step" data-i="1"><b>2019</b><span>Președinția Consiliului</span></button>
+          <button class="ro-step" data-i="2"><b>2024</b><span>33 de europarlamentari</span></button>
+          <button class="ro-step" data-i="3"><b>2025</b><span>Schengen complet</span></button>
+          <button class="ro-step" data-i="4"><b>Azi</b><span>Fonduri și oportunități</span></button>
+        </div>
+        <article class="ro-card" id="roCard" aria-live="polite"></article>
+
+        <div class="benefits">
+          <div class="benefit"><span class="b-ico">🧳</span><h4>Călătorești liber</h4><p>Cu buletinul, fără pașaport, în cele 29 de țări Schengen.</p></div>
+          <div class="benefit"><span class="b-ico">🎓</span><h4>Studiezi oriunde</h4><p>Poți învăța, face un stagiu sau lucra în orice stat UE.</p></div>
+          <div class="benefit"><span class="b-ico">🗳️</span><h4>Ai vocea ta</h4><p>Alegi europarlamentarii României o dată la 5 ani.</p></div>
+          <div class="benefit"><span class="b-ico">🌱</span><h4>Un viitor verde</h4><p>Prin Pactul verde, UE vrea să fie primul continent neutru climatic până în 2050.</p></div>
+        </div>
+
+        <div class="green panel">
+          <img src="img/pact-verde.jpg" alt="Steaguri UE în fața Comisiei Europene" loading="lazy">
+          <div>
+            <h3>Pactul verde european</h3>
+            <p>Schimbările climatice sunt una dintre cele mai mari provocări de azi: dintre cele 8 milioane de specii de pe planetă, 1 milion riscă să dispară. UE a jucat un rol esențial în Acordul de la Paris (2015) și vrea ca până în 2050 să nu mai producem mai multe gaze cu efect de seră decât pot absorbi ecosistemele.</p>
+            <p>Pactul verde este planul UE pentru asta: reducerea emisiilor, investiții în tehnologii verzi și protejarea naturii.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 9. EDUCAȚIE ===== -->
+    <section class="section" id="educatie" data-label="Educație">
+      <div class="wrap">
+        <h2 class="title"><span class="brush">UE și școala românească</span></h2>
+        <p class="sub">Bani europeni pentru școli și oportunități pentru elevi și profesori.</p>
+
+        <div class="edu-stats">
+          <div class="edu-stat">
+            <b data-count="3285" data-format="mld">3,285 mld €</b>
+            <span>alocați educației prin PNRR, Componenta 15, pentru 2021–2026</span>
+          </div>
+          <div class="edu-stat">
+            <b data-count="140" data-suffix=" mil. €">140 mil. €</b>
+            <span>buget Erasmus+ pentru România în 2024</span>
+          </div>
+          <div class="edu-stat">
+            <b data-count="1470">1.470</b>
+            <span>proiecte Erasmus+ finanțate în România în 2024</span>
+          </div>
+          <div class="edu-stat">
+            <b data-count="60800" data-prefix="~">~60.800</b>
+            <span>participanți în proiectele Erasmus+ din 2024</span>
+          </div>
+        </div>
+
+        <div class="edu-split">
+          <div class="panel">
+            <h3>PNRR: „România Educată”</h3>
+            <p>Prin Planul Național de Redresare și Reziliență, finanțat de UE, Ministerul Educației gestionează <b>17 investiții și 7 reforme</b>. Banii merg către:</p>
+            <ul class="tick">
+              <li>digitalizarea școlilor și echipamente digitale</li>
+              <li>laboratoare, mobilier și materiale didactice</li>
+              <li>microbuze electrice pentru transportul elevilor</li>
+              <li>creșe și educație timpurie</li>
+              <li>reducerea abandonului școlar</li>
+            </ul>
+            <p class="note">În 2025, planul a fost renegociat: au rămas proiectele care pot fi terminate până în august 2026, iar o parte, precum „Școala online”, trec pe alte fonduri europene.</p>
+          </div>
+
+          <div class="panel">
+            <h3>Ce poți face tu, ca elev?</h3>
+            <div class="accordion" id="eduAccordion">
+              <div class="acc-item">
+                <button class="acc-head" aria-expanded="false">Erasmus+ pentru școli</button>
+                <div class="acc-body"><p>Școala ta poate primi bani pentru ca elevii și profesorii să meargă în alte țări UE: schimburi de experiență, cursuri, stagii. În 2024, România a avut 1.470 de proiecte finanțate.</p></div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-head" aria-expanded="false">eTwinning</button>
+                <div class="acc-body"><p>O platformă online unde clase din toată Europa lucrează împreună la proiecte. Numai în 2024, profesorii din România au pornit 3.493 de proiecte noi.</p></div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-head" aria-expanded="false">DiscoverEU (la 18 ani)</button>
+                <div class="acc-body"><p>Tinerii de 18 ani pot câștiga un permis gratuit de călătorie cu trenul prin Europa. În 2024, tinerii din România au primit 2.960 de permise.</p></div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-head" aria-expanded="false">Corpul European de Solidaritate</button>
+                <div class="acc-body"><p>Voluntariat în România sau în străinătate pentru tineri între 18 și 30 de ani. În 2024, 1.261 de tineri au participat la proiecte de voluntariat.</p></div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-head" aria-expanded="false">EPAS: Școli Ambasador ale Parlamentului European</button>
+                <div class="acc-body"><p>Programul prin care elevii învață despre democrația europeană și devin „ambasadori juniori”. Colegiul Național „Octav Onicescu” face parte din el, iar acest site este un proiect EPAS.</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculator: cât primește școala -->
+        <div class="panel budget">
+          <h3>Joacă-te cu bugetul: cum ai împărți 1 milion € pentru școala ta?</h3>
+          <p class="small">Mută cursoarele. Totalul nu poate depăși 1.000.000 €.</p>
+          <div class="sliders" id="budgetSliders"></div>
+          <div class="budget-bar" id="budgetBar" aria-hidden="true"></div>
+          <p class="verdict" id="budgetVerdict"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 10. QUIZ ===== -->
+    <section class="section alt" id="quiz" data-label="Quiz">
+      <div class="wrap">
+        <h2 class="title"><span class="brush">Quiz: cât de bine cunoști UE?</span></h2>
+        <div class="quiz" id="quizBox">
+          <div class="quiz-top">
+            <span id="quizProgress">Întrebarea 1 din 10</span>
+            <span id="quizScore">Scor: 0</span>
+          </div>
+          <div class="quiz-track"><span id="quizBar"></span></div>
+          <h3 id="quizQ"></h3>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <p class="quiz-explain" id="quizExplain"></p>
+          <div class="btn-row center">
+            <button class="btn btn-blue" id="quizNext" hidden>Următoarea întrebare</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 11. MULȚUMIM ===== -->
+    <section class="section thanks" id="multumim" data-label="Mulțumim">
+      <div class="wrap thanks-inner">
+        <img src="img/logo-epas-rotund.jpg" alt="Logo EPAS Onicescu" class="thanks-logo">
+        <div>
+          <h2>Mulțumim!</h2>
+          <p>Prezentare realizată de echipa <b>EPAS</b> a Colegiului Național <b>„Octav Onicescu”</b>, București.</p>
+          <div class="btn-row">
+            <a href="#acasa" class="btn btn-gold">Înapoi la început</a>
+            <a href="#quiz" class="btn btn-ghost">Refă quiz-ul</a>
+          </div>
+        </div>
+      </div>
+      <footer class="wrap foot">
+        <p>Surse: prezentarea EPAS Onicescu; Ministerul Educației (edu.ro, 2025); ANPCDEFP – Erasmus+ România, cifre 2024; Parlamentul European.</p>
+      </footer>
+    </section>
+
+  </main>
+
+  <button class="to-top" id="toTop" aria-label="Înapoi sus">↑</button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
